@@ -1,0 +1,292 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            background: #000;
+            height: 100vh;
+            position: relative;
+        }
+
+
+            .audio-btn {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-family: inherit;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.audio-btn:hover {
+    background-color: #4338ca;
+}
+
+.audio-btn:active {
+    transform: scale(0.98);
+}
+
+.audio-btn.playing {
+    background-color: #dc2626;
+}
+
+.audio-btn.playing:hover {
+    background-color: #b91c1c;
+}
+
+            .video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.slider-container {
+    position: relative;
+    z-index: 1;
+}
+       
+       
+
+        /* Слайдер */
+      .slider-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 870px;
+    height: 600px;
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+}
+
+        .slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img, .slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Кнопки слайдера */
+       .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    font-size: 32px;
+    width: 50px;
+    height: 50px;
+  
+
+   
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    z-index: 1001;
+    backdrop-filter: blur(10px);
+}
+
+.prev-btn {
+    left: 200px; /* Привязали к левому краю контейнера */
+}
+
+.next-btn {
+    right: 200px; /* Привязали к правому краю контейнера */
+}
+
+        .slider-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+        }
+
+    .slide {
+    will-change: transform, opacity;
+}
+      
+
+        /* Индикаторы слайдов */
+        .slide-indicators {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 1001;
+        }
+
+        .indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .indicator:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .indicator.active {
+            background: white;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            transform: scale(1.2);
+        }
+
+        /* Анимации */
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(10deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 
+                    0 0 10px 3px rgba(255, 255, 255, 0.8),
+                    0 0 20px 5px rgba(100, 150, 255, 0.6);
+            }
+            50% {
+                transform: scale(1.3);
+                box-shadow: 
+                    0 0 20px 8px rgba(255, 255, 255, 1),
+                    0 0 40px 12px rgba(100, 200, 255, 0.9),
+                    0 0 60px 15px rgba(100, 150, 255, 0.7);
+            }
+        }
+
+  
+
+        /* Адаптивность */
+        @media (max-width: 700px) {
+            .slider-container {
+                width: 95vw;
+                height: 95vw;
+                max-width: 500px;
+                max-height: 500px;
+            }
+            
+            .slider-btn {
+                padding: 15px 20px;
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .slider-container {
+                width: 90vw;
+                height: 90vw;
+            }
+            
+            .slider-btn {
+                padding: 12px 16px;
+                font-size: 20px;
+            }
+        }
+
+
+        /* Независимый текст рассказа */
+#story-text {
+    position: fixed;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1000px;
+
+    color: white;
+    font-size: 28px;
+    font-family: Georgia, serif;
+    text-align: center;
+
+    text-shadow:
+        0 0 8px black,
+        0 0 16px black,
+        0 0 30px black;
+
+    z-index: 2000;
+    pointer-events: none;
+}
+
+/* Появление снизу */
+.story-line {
+    animation: storyAppear 4s ease-in-out forwards;
+}
+
+@keyframes storyAppear {
+
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    75% {
+        opacity: 1;
+        transform: translateY(-8px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+}

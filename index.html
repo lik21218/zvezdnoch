@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Звёздный дождь и слайдер</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <audio id="myAudio" src="video/01.mp3" preload="auto"></audio>
+
+    <!-- Кнопка управления -->
+    <button id="audioToggleBtn" class="audio-btn">
+      <span class="btn-icon">▶️</span>
+      <span class="btn-text">Включить музыку</span>
+    </button>
+
+    <video class="video-background" autoplay muted loop playsinline>
+      <source src="video/bg.mp4" type="video/mp4" />
+    </video>
+    <div id="story-text"></div>
+
+    <!-- Слайдер -->
+    <div class="slider-container">
+      <div class="slider">
+        <!-- Слайды с изображениями -->
+        <div class="slide active">
+          <img src="img/01.jpg" alt="Slide 1" />
+        </div>
+        <div class="slide">
+          <img src="img/02.jpg" alt="Slide 2" />
+        </div>
+        <div class="slide">
+          <img src="img/03.jpg" alt="Slide 3" />
+        </div>
+        <div class="slide">
+          <img src="img/04.jpg" alt="Slide 4" />
+        </div>
+        <div class="slide">
+          <img src="img/05.jpg" alt="Slide 5" />
+        </div>
+        <div class="slide">
+          <img src="img/06.jpg" alt="Slide 6" />
+        </div>
+        <div class="slide">
+          <img src="img/07.jpg" alt="Slide 6" />
+        </div>
+        <div class="slide">
+          <img src="img/08.jpg" alt="Slide 6" />
+        </div>
+        <div class="slide">
+          <img src="img/09.jpg" alt="Slide 6" />
+        </div>
+        <div class="slide">
+          <img src="img/10.jpg" alt="Slide 6" />
+        </div>
+
+        <!-- Слайды с видео -->
+        <div class="slide">
+          <video src="video/1.mp4" autoplay muted loop></video>
+        </div>
+        <div class="slide">
+          <video src="video/2.mp4" autoplay muted loop></video>
+        </div>
+        <div class="slide">
+          <video src="video/3.mp4" autoplay muted loop></video>
+        </div>
+        <div class="slide">
+          <video src="video/4.mp4" autoplay muted loop></video>
+        </div>
+        <div class="slide">
+          <video src="video/5.mp4" autoplay muted loop></video>
+        </div>
+        <div class="slide">
+          <video src="video/6.mp4" autoplay muted loop></video>
+        </div>
+        <div class="slide">
+          <video src="video/7.mp4" autoplay muted loop></video>
+        </div>
+        <div class="slide">
+          <video src="video/8.mp4" autoplay muted loop></video>
+        </div>
+        <div class="slide">
+          <video src="video/9.mp4" autoplay muted loop></video>
+        </div>
+        <div class="slide">
+          <video src="video/10.mp4" autoplay muted loop></video>
+        </div>
+      </div>
+
+      <!-- Индикаторы -->
+      <div class="slide-indicators" id="indicators"></div>
+    </div>
+    <!-- Кнопки управления -->
+    <button class="slider-btn prev-btn">‹</button>
+    <button class="slider-btn next-btn">›</button>
+
+    <script>
+      const audio = document.getElementById("myAudio");
+      const btn = document.getElementById("audioToggleBtn");
+      const btnIcon = btn.querySelector(".btn-icon");
+      const btnText = btn.querySelector(".btn-text");
+
+      btn.addEventListener("click", () => {
+        if (audio.paused) {
+          audio
+            .play()
+            .then(() => {
+              // Когда музыка заиграла
+              btn.classList.add("playing");
+              btnIcon.textContent = "❚❚";
+              btnText.textContent = "Выключить музыку";
+            })
+            .catch((error) => {
+              console.log("Автозапуск заблокирован браузером:", error);
+            });
+        } else {
+          // Когда музыка на паузе
+          audio.pause();
+          btn.classList.remove("playing");
+          btnIcon.textContent = "▶️";
+          btnText.textContent = "Включить музыку";
+        }
+      });
+
+      // Если трек закончился сам, возвращаем кнопку в исходное состояние
+      audio.addEventListener("ended", () => {
+        btn.classList.remove("playing");
+        btnIcon.textContent = "▶️";
+        btnText.textContent = "Включить музыку";
+      });
+    </script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
